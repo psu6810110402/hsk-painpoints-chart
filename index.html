@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSK Prep Pain Points Explorer | Visualizing Chinese Study Challenges</title>
+  <meta name="description" content="แดชบอร์ดปฏิสัมพันธ์วิเคราะห์และสรุป 6 อุปสรรคหลัก (Pain Points) ในการเตรียมสอบ HSK ของผู้เรียนชาวไทย พร้อมแนวทางและเสียงสะท้อนจริงจากผู้เข้าสอบ">
+  
+  <!-- Preconnect and import fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <main class="app-container" id="main-content">
+    
+    <!-- Dashboard Header -->
+    <header id="app-header">
+      <div class="title-area">
+        <h1>HSK Pain Points Explorer</h1>
+        <p>วิเคราะห์อุปสรรคเชิงลึกในการเตรียมสอบ HSK ของผู้เรียนภาษาจีนชาวไทย จากผลการวิจัยผู้ใช้งานจริง</p>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid Layout -->
+    <div class="dashboard-grid">
+      
+      <!-- Left Column: Visual Bubble Chart & Controls -->
+      <section class="left-column" style="display: flex; flex-direction: column;" aria-label="Visualizations Panel">
+        
+        <!-- Locked 16:9 Bubble Canvas -->
+        <div class="chart-box">
+          <div id="bubble-chart-container"></div>
+        </div>
+
+        <!-- Controls underneath chart -->
+        <div class="viz-controls">
+          <button class="btn-ctrl" id="btn-export-image" title="ดาวน์โหลดรูปภาพบับเบิ้ลชาร์ตอย่างเดียว">
+            📸 บันทึกบับเบิ้ลชาร์ต (PNG)
+          </button>
+          <div class="ctrl-btn-group">
+            <button class="btn-ctrl" id="btn-jostle" title="เขย่าเพื่อให้ฟองสบู่จัดตำแหน่งใหม่">
+              ⚡ เขย่าบับเบิ้ล
+            </button>
+            <button class="btn-ctrl" id="btn-reset-layout" title="คืนค่าตำแหน่งเดิมทั้งหมด">
+              🔄 รีเซ็ตค่าเริ่มต้น
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive Details Sidebar -->
+      <section class="details-panel" id="details-card" aria-label="Details Analysis Panel">
+        
+        <!-- State 1: Placeholder (When nothing is selected) -->
+        <div class="placeholder-content" id="card-placeholder">
+          <div class="placeholder-icon">💡</div>
+          <h3>วิเคราะห์รายประเด็น</h3>
+          <p>คลิกเลือกฟองสบู่ในแผนภาพด้านซ้าย หรือเลือกจากรายการใน Legend เพื่อเจาะลึกเสียงสะท้อนนักเรียน</p>
+        </div>
+
+        <!-- State 2: Active details (Populated dynamically via JS) -->
+        <div class="details-scrollable hidden" id="card-content">
+          
+          <!-- Heading Details -->
+          <div class="details-header">
+            <div class="details-emoji" id="card-emoji">🔴</div>
+            <div class="details-title-desc">
+              <h2 id="card-title">หัวข้อความเจ็บปวด</h2>
+              <p id="card-description">รายละเอียดข้อสรุปหลักของ Pain Point นี้...</p>
+            </div>
+          </div>
+
+          <!-- Quotes Carousel -->
+          <h3 class="section-title">เสียงสะท้อนจริง (Student Voice)</h3>
+          <div class="quote-box" id="quote-body-wrapper">
+            <span class="quote-icon">“</span>
+            <div class="quote-body" id="carousel-quote">
+              “ข้อความความคิดเห็นของนักเรียนจากการสัมภาษณ์เชิงคุณภาพ...”
+            </div>
+            <div class="quote-footer">
+              <span class="quote-speaker" id="carousel-speaker">— คุณฟ้า</span>
+              <div class="carousel-nav">
+                <button class="btn-nav" id="prev-quote-btn" aria-label="Previous quote" title="ข้อความก่อนหน้า">◀</button>
+                <span class="carousel-progress" id="carousel-progress">1 / 3</span>
+                <button class="btn-nav" id="next-quote-btn" aria-label="Next quote" title="ข้อความถัดไป">▶</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Import D3.js -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- Main Logic Script -->
+  <script src="script.js"></script>
+
+</body>
+</html>
