@@ -43,15 +43,21 @@ Designed with **glassmorphism**, dynamic glowing transitions, a D3.js-based forc
 You can run the project using a simple static web server (such as Python's HTTP server or Node.js `live-server` or `serve`).
 
 ### Option 1: Python Simple HTTP Server
+
 Open your terminal inside this directory and run:
+
 ```bash
 python3 -m http.server 8000
 ```
+
 Then visit `http://localhost:8000` in your web browser.
 
 ### Option 2: Node.js npx serve
+
 Or run via npm package runner:
+
 ```bash
 npx serve
 ```
+
 Then open the displayed local URL in your browser.
